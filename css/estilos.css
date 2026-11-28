@@ -173,7 +173,8 @@ h1, h2, h3, h4, .navbar-brand {
 }
 .lineaTiempo {
   width: 100%;
-  height: 42rem;
+  height: calc(100dvh - 12rem);
+  min-height: 20rem;
   background-image:
     linear-gradient(
       rgba(255, 248, 230, 0.84),
@@ -346,6 +347,38 @@ textarea:focus-visible, .carta:focus-visible { outline: 3px solid var(--dorado-t
 .navbar a:focus-visible, .pie a:focus-visible { outline-color: var(--dorado-brillante); }
 
 /* Celular */
+@media (max-width: 767px) {
+  .lineaTiempo {
+    height: calc(100dvh - 8rem);
+    min-height: 16rem;
+  }
+}
+.aviso-orientacion[hidden] {
+  display: none;
+}
+
+.aviso-orientacion {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(43, 35, 29, 0.75);
+}
+
+.contenido-aviso {
+  max-width: 25rem;
+  padding: 1.5rem;
+  text-align: center;
+  background-color: var(--crema-fondo);
+  border: 0.1rem solid var(--dorado-acento);
+  border-radius: 0.5rem;
+}
 @media (max-width: 767.98px) {
   .navbar .dropdown-menu { background: transparent; border: 0; padding-left: 0.75rem; }
   .navbar .nav-link { padding: 0.6rem 0; }
