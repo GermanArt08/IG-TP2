@@ -9,14 +9,19 @@
   --texto-oscuro: #2b231d;
   --fuente-titulo: 'Cinzel', serif;
   --fuente-texto: 'Cormorant Garamond', serif;
+  --dorado-texto: #6b4f14; /* dorado oscuro para texto chico sobre crema */
+  --error: #9b1c1c;
 }
+
+[hidden] { display: none !important; }
 
 /* Fondo general de la página */
 body, body.renacimiento-bg {
   background-color: var(--crema-fondo);
   color: var(--texto-oscuro);
   font-family: var(--fuente-texto);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
+  line-height: 1.65;
 }
 
 /* Encabezados y títulos */
@@ -28,7 +33,7 @@ h1, h2, h3, h4, .navbar-brand {
 .titulo-renacimiento {
   color: var(--bordo-principal);
   font-weight: 700;
-  font-size: 2.8rem;
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
 }
 
 .subtitulo-renacimiento {
@@ -57,7 +62,7 @@ h1, h2, h3, h4, .navbar-brand {
 }
 
 .marca-renacimiento {
-  color: var(--dorado-acento) !important;
+  color: var(--dorado-brillante) !important;
   font-size: 1.5rem;
 }
 
@@ -69,7 +74,7 @@ h1, h2, h3, h4, .navbar-brand {
 
 .navbar-dark .navbar-nav .nav-link.active,
 .navbar-dark .navbar-nav .nav-link:hover {
-  color: var(--dorado-acento) !important;
+  color: var(--dorado-brillante) !important;
 }
 
 /* Botones con estilo renacentista */
@@ -86,7 +91,7 @@ h1, h2, h3, h4, .navbar-brand {
 .btn-renacimiento:hover,
 .btn-renacimiento.active {
   background-color: var(--bordo-principal);
-  color: var(--dorado-acento);
+  color: var(--dorado-brillante);
   border-color: var(--bordo-principal);
 }
 
@@ -148,7 +153,7 @@ h1, h2, h3, h4, .navbar-brand {
 }
 
 .obra-tecnica {
-  color: var(--dorado-acento);
+  color: var(--dorado-texto);
   font-size: 0.95rem;
   font-weight: 700;
   margin-bottom: 10px;
@@ -206,4 +211,155 @@ h1, h2, h3, h4, .navbar-brand {
   .card-img-container {
     height: 16rem;
   }
+}
+
+/* ============================================================
+   Contraste, tipografía y páginas nuevas
+   ============================================================ */
+h2, h3 { color: var(--bordo-principal); }
+.color-bordo { color: var(--bordo-principal); }
+.text-crema { color: var(--crema-fondo) !important; }
+
+main a:not(.btn-renacimiento):not(.btn) {
+  color: var(--bordo-principal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+main span { color: var(--bordo-principal); font-weight: 600; }
+.introduccion {
+  max-width: 70ch;
+  width: 100%;
+  margin-inline: auto;
+  text-align: center;
+}
+.introduccion p, .recorrido p, .referencia p { max-width: 70ch; }
+.introduccion p { margin-inline: auto; }
+.texto-destacado {
+  border-left: 4px solid var(--dorado-acento);
+  background-color: var(--crema-tarjeta);
+  padding: 1rem 1.25rem;
+  margin-top: 1.5rem;
+}
+
+/* Menú desplegable */
+.navbar .dropdown-menu {
+  background-color: var(--bordo-oscuro);
+  border: 1px solid var(--dorado-acento);
+}
+.navbar .dropdown-item { color: var(--crema-fondo); font-family: var(--fuente-titulo); font-size: 0.9rem; }
+.navbar .dropdown-item:hover, .navbar .dropdown-item:focus {
+  background-color: var(--bordo-principal);
+  color: var(--dorado-brillante);
+}
+
+/* Botones: a lo ancho en pantallas chicas */
+.btn-renacimiento { display: inline-block; font-size: 0.9rem; text-decoration: none; cursor: pointer; }
+
+/* Trayectoria: recorrido vertical */
+.recorrido { margin-top: 2rem; padding-left: 2rem; border-left: 3px solid var(--dorado-acento); }
+.recorrido p {
+  position: relative;
+  background-color: var(--crema-tarjeta);
+  border: 1px solid var(--dorado-acento);
+  border-radius: 4px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.25rem;
+}
+.recorrido p::before {
+  content: "";
+  position: absolute;
+  left: calc(-2rem - 9px);
+  top: 1.5rem;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: var(--bordo-principal);
+  border: 3px solid var(--crema-fondo);
+  box-shadow: 0 0 0 2px var(--dorado-acento);
+}
+.recorrido strong { display: block; font-family: var(--fuente-titulo); color: var(--bordo-principal); font-size: 1.05rem; margin-bottom: 0.25rem; }
+
+/* Referencias modernas */
+.referencia {
+  background-color: var(--crema-tarjeta);
+  border: 1px solid var(--dorado-acento);
+  border-left: 6px solid var(--bordo-principal);
+  border-radius: 4px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.referencia h2 { font-size: 1.3rem; margin-top: 0; }
+.referencia p:last-child { margin-bottom: 0; }
+
+/* Contacto */
+.formulario-carta, .carta, .credito-bloque {
+  background-color: var(--crema-tarjeta);
+  border: 1px solid var(--dorado-acento);
+  border-radius: 4px;
+  padding: 1.5rem;
+}
+.formulario-carta label, .formulario-carta legend {
+  display: block; float: none; width: auto;
+  font-family: var(--fuente-titulo); font-size: 0.95rem;
+  color: var(--bordo-principal); margin-bottom: 0.3rem;
+}
+.formulario-carta .form-control, .formulario-carta .form-select {
+  background-color: #fff; border: 1px solid #6b5a49; color: var(--texto-oscuro); font-size: 1.1rem;
+}
+.formulario-carta fieldset { border: 0; padding: 0; margin: 0; }
+.formulario-carta .form-check { display: flex; align-items: center; gap: 0.5rem; padding-left: 0; margin-bottom: 0.25rem; }
+.formulario-carta .form-check input { margin: 0; width: 1.15rem; height: 1.15rem; accent-color: var(--bordo-principal); }
+.formulario-carta .form-check label { font-family: var(--fuente-texto); font-size: 1.1rem; color: var(--texto-oscuro); margin: 0; }
+.campo { margin-bottom: 1.1rem; }
+.error-campo { color: var(--error); font-size: 1rem; font-weight: 600; min-height: 1.3rem; margin: 0.25rem 0 0; }
+.contador { text-align: right; font-size: 0.95rem; margin: 0.2rem 0 0; }
+.carta p { max-width: 62ch; }
+.carta-firma { font-family: var(--fuente-titulo); text-align: right; color: var(--bordo-principal); }
+.carta-nota { font-size: 0.95rem; border-top: 1px solid var(--dorado-acento); padding-top: 0.75rem; margin-top: 1rem; }
+
+/* Créditos */
+.credito-bloque { margin-bottom: 1.5rem; }
+.credito-bloque h2 { margin-top: 0; }
+.credito-lista { margin: 0; }
+.credito-lista dt { font-family: var(--fuente-titulo); font-size: 0.9rem; color: var(--bordo-principal); margin-top: 0.75rem; }
+.credito-lista dd { margin: 0; }
+.integrante { background-color: var(--crema-fondo); border: 1px solid var(--dorado-acento); border-radius: 4px; padding: 1rem 1.2rem; height: 100%; }
+.integrante h3 { font-size: 1.1rem; margin: 0 0 0.25rem; }
+.integrante p { margin: 0; }
+
+/* Pie de página */
+footer.pie { background-color: var(--bordo-oscuro) !important; padding: 2.5rem 0 1.5rem; font-size: 1.05rem; }
+footer.pie, footer.pie p, footer.pie li { color: var(--crema-fondo) !important; }        /* igual que los links del menú */
+footer.pie h2, footer.pie .pie-marca { color: var(--dorado-brillante) !important; }       /* igual que "Miguel Ángel" del menú */
+footer.pie a { color: var(--dorado-brillante) !important; text-decoration: underline; text-underline-offset: 3px; }
+footer.pie a:hover { color: #fff !important; }
+.pie-marca { font-family: var(--fuente-titulo); font-size: 1.2rem; margin-bottom: 0.5rem; }
+.pie h2.pie-titulo { font-family: var(--fuente-titulo); font-size: 1rem; margin-bottom: 0.6rem; }
+.pie-lista { list-style: none; padding: 0; margin: 0; }
+.pie-lista li { margin-bottom: 0.4rem; }
+footer.pie .pie-legal { border-top: 1px solid rgba(229, 193, 124, 0.4); margin: 1.5rem 0 0; padding-top: 1rem; text-align: center; font-size: 0.95rem; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Foco visible para teclado */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, .carta:focus-visible { outline: 3px solid var(--dorado-texto); outline-offset: 2px; }
+.navbar a:focus-visible, .pie a:focus-visible { outline-color: var(--dorado-brillante); }
+
+/* Celular */
+@media (max-width: 767.98px) {
+  .navbar .dropdown-menu { background: transparent; border: 0; padding-left: 0.75rem; }
+  .navbar .nav-link { padding: 0.6rem 0; }
+  .lineaTiempo { height: 30rem; }
+  .contenedor-linea-tiempo { padding: 0.75rem; margin: 2rem 0; }
+  .img-contenedor { height: 200px; }
+}
+@media (max-width: 575.98px) {
+  .selector-vista .btn-renacimiento, .btn-group .btn-renacimiento { flex: 1 1 100%; width: 100%; }
+  .recorrido { padding-left: 1.25rem; }
+  .recorrido p::before { left: calc(-1.25rem - 9px); }
+  .formulario-carta, .carta, .credito-bloque { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+  .tarjeta-renacimiento:hover, .tarjeta-renacimiento:hover .img-contenedor img { transform: none; }
 }
