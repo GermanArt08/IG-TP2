@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dónde ver sus obras | Miguel Ángel Buonarroti</title>
+
+  <!-- Google Fonts: Fuentes de estilo clásico/renacentista -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- 1. Framework CSS: Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- 2. Librería JS CSS: Fancybox 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"/>
+
+  <!-- Leaflet: estilos necesarios para mostrar el mapa -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+
+  <!-- 3. Estilos propios -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="renacimiento-bg">
+
+    <!--Menú de navegación-->
+    <nav class="navbar navbar-expand-md navbar-dark bg-bordo border-bottom-dorado">
+    <div class="container-fluid">
+      <a class="navbar-brand marca-renacimiento" href="index.html">Miguel Ángel</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Pasado y presente
+            </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="trayectoria.html">Trayectoria</a></li>
+                <li><a class="dropdown-item" href="referencias.html">Referencias modernas</a></li>
+              </ul>
+          </li>
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Obras
+            </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="arquitectura.html">Arquitectura</a></li>
+                <li><a class="dropdown-item" href="esculturas.html">Esculturas</a></li>
+                <li><a class="dropdown-item" href="pinturas.html">Pinturas</a></li>
+                <li><a class="dropdown-item" href="lugares.html">Dónde ver sus obras</a></li>
+              </ul>
+        </li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+          <li class="nav-item"><a class="nav-link" href="creditos.html">Créditos</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav> 
+
+  <header class="container text-center py-3">
+    <h1 class="titulo-renacimiento">Dónde ver sus obras</h1>
+    <p class="subtitulo-renacimiento">Un recorrido por los museos, iglesias y edificios donde se conservan sus obras</p>
+    <div class="divisor-dorado mx-auto"></div>
+  </header>
+
+    <main class="container mb-5">
+    <p class="text-center mb-4">Las obras de Miguel Ángel se encuentran actualmente en museos, iglesias y edificios históricos de Italia, Francia y el Reino Unido. Esta guía presenta algunos de los lugares principales y enlaza a información de sus instituciones oficiales. La disponibilidad para visitar cada espacio puede cambiar por horarios, restauraciones o préstamos.</p>
+
+    <h2 class="text-center h3 mb-3">Lugares en el mapa</h2>
+    <div id="mapaObras"></div>
+    <p class="text-center mt-2">Los marcadores agrupan los museos por ciudad. Hacé click en uno para ver los enlaces.</p>
+
+    <div class="row mt-4">
+      <div class="col-12 col-md-6 mb-3">
+        <article class="credito-bloque h-100">
+          <h2 class="h4">Capilla Sixtina — Museos Vaticanos</h2>
+          <p>En la Ciudad del Vaticano se pueden contemplar los frescos del techo, realizados entre 1508 y 1512, y <em>El Juicio Final</em>, pintado entre 1536 y 1541.</p>
+          <p><a href="https://www.museivaticani.va/content/museivaticani/es/collezioni/musei/cappella-sistina/storia-cappella-sistina.html" target="_blank" rel="noopener noreferrer">Historia oficial de la Capilla Sixtina</a><br>
+          <a href="https://www.museivaticani.va/content/museivaticani/es/collezioni/musei/cappella-sistina/giudizio-universale.html" target="_blank" rel="noopener noreferrer">Información sobre El Juicio Final</a></p>
+        </article>
+      </div>
+
+      <div class="col-12 col-md-6 mb-3">
+        <article class="credito-bloque h-100">
+          <h2 class="h4">Basílica de San Pedro — Ciudad del Vaticano</h2>
+          <p>La basílica conserva la <em>Piedad</em> de Miguel Ángel. El artista también participó en el diseño de la cúpula.</p>
+          <p><a href="https://www.basilicasanpietro.va/en/san-pietro/the-pieta-of-saint-peter-s" target="_blank" rel="noopener noreferrer">Página oficial de la Piedad</a><br>
+          <a href="https://www.basilicasanpietro.va/en/help/the-basilica" target="_blank" rel="noopener noreferrer">Información oficial de la basílica</a></p>
+        </article>
+      </div>
+
+      <div class="col-12 col-md-6 mb-3">
+        <article class="credito-bloque h-100">
+          <h2 class="h4">Galería de la Academia — Florencia</h2>
+          <p>Aquí se encuentra el <em>David</em>, una de las esculturas más conocidas de Miguel Ángel.</p>
+          <p><a href="https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/" target="_blank" rel="noopener noreferrer">Ficha oficial del David</a></p>
+        </article>
+      </div>
+
+      <div class="col-12 col-md-6 mb-3">
+        <article class="credito-bloque h-100">
+          <h2 class="h4">Museo Nacional del Bargello — Florencia</h2>
+          <p>Su colección incluye obras como <em>Baco</em>, el <em>Tondo Pitti</em>, el busto de <em>Bruto</em> y el <em>David-Apolo</em>.</p>
+          <p><a href="https://bargellomusei.it/en/visit-itineraries/michelangelo-la-pienezza-del-rinascimento/" target="_blank" rel="noopener noreferrer">Recorrido oficial por las obras de Miguel Ángel</a></p>
+        </article>
+      </div>
+
+      <div class="col-12 col-md-6 mb-3">
+        <article class="credito-bloque h-100">
+          <h2 class="h4">Capillas Mediceas — Florencia</h2>
+          <p>La Sacristía Nueva fue diseñada por Miguel Ángel y reúne las tumbas de miembros de la familia Médici y esculturas alegóricas.</p>
+          <p><a href="https://bargellomusei.it/en/museum/cappelle-medicee/" target="_blank" rel="noopener noreferrer">Página oficial de las Capillas Mediceas</a></p>
+        </article>
+      </div>
+
+      <div class="col-12 col-md-6 mb-3">
+        <article class="credito-bloque h-100">
+          <h2 class="h4">Galería Uffizi — Florencia</h2>
+          <p>La colección conserva el <em>Tondo Doni</em>, la única pintura sobre tabla acabada de Miguel Ángel que ha llegado hasta nuestros días.</p>
+          <p><a href="https://www.uffizi.it/en/artworks/holy-family-known-as-the-doni-tondo" target="_blank" rel="noopener noreferrer">Ficha oficial del Tondo Doni</a></p>
+        </article>
+      </div>
+
+      <div class="col-12 col-md-6 mb-3">
+        <article class="credito-bloque h-100">
+          <h2 class="h4">Museo del Louvre — París</h2>
+          <p>El Louvre conserva el <em>Esclavo moribundo</em> y el <em>Esclavo rebelde</em>, esculturas concebidas para el proyecto de la tumba del papa Julio II.</p>
+          <p><a href="https://www.louvre.fr/en/explore/visitor-trails/the-louvre-s-masterpieces/imprisoned-in-stone" target="_blank" rel="noopener noreferrer">Recorrido oficial del Louvre: los Esclavos</a></p>
+        </article>
+      </div>
+
+      <div class="col-12 col-md-6 mb-3">
+        <article class="credito-bloque h-100">
+          <h2 class="h4">The National Gallery — Londres</h2>
+          <p>La colección incluye la inacabada <em>Virgen de Manchester</em> y <em>El Entierro</em>, otra pintura que Miguel Ángel dejó sin terminar.</p>
+          <p><a href="https://www.nationalgallery.org.uk/paintings/michelangelo-the-manchester-madonna" target="_blank" rel="noopener noreferrer">Ficha oficial de la Virgen de Manchester</a><br>
+          <a href="https://www.nationalgallery.org.uk/artists/Michelangelo" target="_blank" rel="noopener noreferrer">Obras de Miguel Ángel en la colección</a></p>
+        </article>
+      </div>
+
+      <div class="col-12 col-md-6 mb-3">
+        <article class="credito-bloque h-100">
+          <h2 class="h4">Biblioteca Medicea Laurenziana — Florencia</h2>
+          <p>El edificio conserva espacios arquitectónicos diseñados por Miguel Ángel, entre ellos el vestíbulo y su conocida escalera.</p>
+          <p><a href="https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0900172651" target="_blank" rel="noopener noreferrer">Ficha del catálogo del Ministerio de Cultura italiano</a></p>
+        </article>
+      </div>
+    </div>
+  </main>
+      <footer class="pie bg-bordo text-crema border-top-dorado">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <p class="pie-marca">Miguel Ángel Buonarroti</p>
+          <p>Sitio académico sobre la vida y la obra del artista florentino (1475–1564).</p>
+        </div>
+        <nav class="col-12 col-sm-6 col-md-4" aria-label="Museos y sitios externos">
+          <h2 class="pie-titulo">Visitá sus obras</h2>
+          <ul class="pie-lista">
+            <li><a href="https://www.museivaticani.va" target="_blank" rel="noopener noreferrer">Museos Vaticanos<span class="solo-lectores"> (se abre en otra pestaña)</span></a> · Capilla Sixtina</li>
+            <li><a href="https://www.galleriaaccademiafirenze.it" target="_blank" rel="noopener noreferrer">Galería de la Academia<span class="solo-lectores"> (se abre en otra pestaña)</span></a> · David</li>
+            <li><a href="https://www.casabuonarroti.it" target="_blank" rel="noopener noreferrer">Casa Buonarroti<span class="solo-lectores"> (se abre en otra pestaña)</span></a></li>
+            <li><a href="https://www.bargellomusei.it" target="_blank" rel="noopener noreferrer">Museo del Bargello<span class="solo-lectores"> (se abre en otra pestaña)</span></a> · Baco</li>
+            <li><a href="https://www.uffizi.it" target="_blank" rel="noopener noreferrer">Galería Uffizi<span class="solo-lectores"> (se abre en otra pestaña)</span></a> · Tondo Doni</li>
+          </ul>
+        </nav>
+        <nav class="col-12 col-sm-6 col-md-4" aria-label="Este sitio">
+          <h2 class="pie-titulo">Este sitio</h2>
+          <ul class="pie-lista">
+            <li><a href="contacto.html">Escribile al maestro</a></li>
+            <li><a href="trayectoria.html">Trayectoria</a></li>
+            <li><a href="referencias.html">Referencias modernas</a></li>
+            <li><a href="creditos.html">Créditos</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="pie-legal">Informática General 2026 — Cátedra Drelichman, Paleo, Nadel, Morales</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+  <!-- Leaflet: biblioteca de mapas -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <!-- Código propio que crea el mapa y sus marcadores -->
+  <script src="js/mapa-lugares.js"></script>
+</body>
+</html>
+

@@ -396,3 +396,12 @@ textarea:focus-visible, .carta:focus-visible { outline: 3px solid var(--dorado-t
   * { scroll-behavior: auto !important; transition: none !important; }
   .tarjeta-renacimiento:hover, .tarjeta-renacimiento:hover .img-contenedor img { transform: none; }
 }
+
+/* Mapa interactivo de la página de lugares */
+#mapaObras {
+  width: 100%;
+  height: 25rem;
+  border: 0.1rem solid var(--dorado-acento);
+  border-radius: 0.5rem;
+}
+
