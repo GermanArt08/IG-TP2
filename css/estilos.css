@@ -23,6 +23,20 @@ body, body.renacimiento-bg {
   font-size: 1.2rem;
   line-height: 1.65;
 }
+/* Fondo con textura de columnas, muy suave */
+body.renacimiento-bg {
+  background-color: var(--crema-fondo);
+  background-image:
+    linear-gradient(rgba(249, 246, 240, 0.9), rgba(249, 246, 240, 0.9)),
+    url("../img/fondo_pagina.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed; /* la imagen queda quieta al hacer scroll */
+}
+
+@media (max-width: 767.98px) {
+  body.renacimiento-bg { background-attachment: scroll; } /* en celular el fijo suele fallar */
+}
 
 /* Encabezados y títulos */
 h1, h2, h3, h4, .navbar-brand {
