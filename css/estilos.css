@@ -208,12 +208,6 @@ h1, h2, h3, h4, .navbar-brand {
   object-position: center;
 }
 
-@media (max-width: 767px) {
-  .card-img-container {
-    height: 16rem;
-  }
-}
-
 /* ============================================================
    Contraste, tipografía y páginas nuevas
    ============================================================ */
@@ -347,7 +341,12 @@ textarea:focus-visible, .carta:focus-visible { outline: 3px solid var(--dorado-t
 .navbar a:focus-visible, .pie a:focus-visible { outline-color: var(--dorado-brillante); }
 
 /* Celular */
-@media (max-width: 767px) {
+@media (max-width: 767px) { /*Tarjetas horizontales del inicio*/
+  .card-img-container {
+    height: 16rem;
+  }
+}
+@media (max-width: 767px) { /*Ajusta altura de la linea del tiempo*/
   .lineaTiempo {
     height: calc(100dvh - 8rem);
     min-height: 16rem;
