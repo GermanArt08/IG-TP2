@@ -236,6 +236,8 @@ main span { color: var(--bordo-principal); font-weight: 600; }
   margin-top: 1.5rem;
 }
 
+
+
 /* Menú desplegable */
 .navbar .dropdown-menu {
   background-color: var(--bordo-oscuro);
