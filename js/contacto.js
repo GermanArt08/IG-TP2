@@ -1,14 +1,16 @@
 
 document.addEventListener('DOMContentLoaded', function() {
 
+    // Obtener los elementos principales del formulario desde el HTML
     const form = document.getElementById('formContacto');
     const carta = document.getElementById('cartaRespuesta');
     const contador = document.getElementById('contadorMensaje');
 
+    // Definir la cantidad mínima y máxima de caracteres permitidos
     const MAX = 500;
     const MIN = 20;
 
-    // Validar nombre
+    // Validar que el nombre no esté vacío y cumpla con los requisitos
     function validarNombre() {
         let nombre = form.elements.nombre.value.trim();
         let error = '';
@@ -23,11 +25,12 @@ document.addEventListener('DOMContentLoaded', function() {
             error = 'Usá solo letras y espacios.';
         }
 
+        // Mostrar el mensaje de error correspondiente y devolver si la validación fue correcta
         document.getElementById('error-nombre').textContent = error;
         return error == '';
     }
 
-    // Validar correo
+    // Validar que el correo tenga un formato válido
     function validarEmail() {
         let email = form.elements.email.value.trim();
         let error = '';
@@ -42,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function() {
         return error == '';
     }
 
-    // Validar motivo
+    // Comprobar que el usuario haya seleccionado un motivo para su carta
     function validarMotivo() {
         let motivo = form.elements.motivo.value;
         let error = '';
@@ -55,7 +58,7 @@ document.addEventListener('DOMContentLoaded', function() {
         return error == '';
     }
 
-    // Validar arte
+    // Comprobar que el usuario haya seleccionado su arte favorita
     function validarArte() {
         let arte = form.elements.arte.value;
         let error = '';
@@ -68,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function() {
         return error == '';
     }
 
-    // Validar mensaje
+    // Validar que el mensaje tenga contenido y respete los límites de caracteres
     function validarMensaje() {
         let mensaje = form.elements.mensaje.value.trim();
         let error = '';
@@ -85,7 +88,7 @@ document.addEventListener('DOMContentLoaded', function() {
         return error == '';
     }
 
-    // Validar aceptación
+    // Comprobar que el usuario haya marcado la casilla de aceptación
     function validarAcepto() {
         let acepto = form.elements.acepto.checked;
         let error = '';
@@ -98,12 +101,12 @@ document.addEventListener('DOMContentLoaded', function() {
         return error == '';
     }
 
-    // Actualizar contador de caracteres
+    // Actualizar automáticamente el contador cada vez que el usuario escribe
     form.elements.mensaje.addEventListener('input', function() {
         contador.textContent = form.elements.mensaje.value.length + ' / ' + MAX;
     });
 
-    // Mostrar carta
+    // Generar una carta personalizada según el nombre y las opciones seleccionadas
     function mostrarCarta() {
         let nombre = form.elements.nombre.value.trim();
 
@@ -113,6 +116,7 @@ document.addEventListener('DOMContentLoaded', function() {
         let textoMotivo = '';
         let textoArte = '';
 
+        // Seleccionar el texto de la carta según el motivo elegido
         if (motivo == 'obra') {
             textoMotivo = 'Me preguntás por mis obras. Yo no pongo nada en el mármol: libero la figura que ya está dentro del bloque.';
         } else if (motivo == 'encargo') {
@@ -123,6 +127,7 @@ document.addEventListener('DOMContentLoaded', function() {
             textoMotivo = 'Tu carta llegó a mi taller y la leí con atención, aunque mis manos están más acostumbradas al cincel que a la pluma.';
         }
 
+        // Seleccionar otro texto según el arte favorito del usuario
         if (arte == 'escultura') {
             textoArte = 'Que prefieras la escultura me alegra: siempre la consideré mi verdadero oficio.';
         } else if (arte == 'pintura') {
@@ -131,10 +136,13 @@ document.addEventListener('DOMContentLoaded', function() {
             textoArte = 'La arquitectura me llegó tarde: tenía más de setenta años cuando asumí las obras de San Pedro.';
         }
 
+        // Obtener el elemento donde se va a construir el contenido de la carta
         let cuerpo = document.getElementById('cartaCuerpo');
 
+        // Vaciar el contenido anterior antes de generar la nueva carta
         cuerpo.innerHTML = '';
 
+        // Construir la carta agregando párrafos HTML con los datos y textos seleccionados
         cuerpo.innerHTML += '<p>Roma, año de gracia 1564</p>';
         cuerpo.innerHTML += '<p>Estimado/a ' + nombre + ':</p>';
         cuerpo.innerHTML += '<p>Recibí tu carta. ' + textoMotivo + '</p>';
@@ -143,17 +151,24 @@ document.addEventListener('DOMContentLoaded', function() {
         cuerpo.innerHTML += '<p class="carta-firma">Miguel Ángel Buonarroti</p>';
         cuerpo.innerHTML += '<p class="carta-nota">Respuesta ficticia armada en tu navegador. No se envió ni se guardó ningún dato.</p>';
 
+        // Ocultar el formulario y mostrar la carta generada
         form.hidden = true;
         carta.hidden = false;
+
+        // Llevar el foco al elemento de la carta
         carta.focus();
     }
 
-    // Comprobar formulario al enviarlo
+    // Comprobar todos los campos cuando el usuario intenta enviar el formulario
     form.addEventListener('submit', function(event) {
+
+        // Evitar que el formulario se envíe de la manera tradicional y recargue la página
         event.preventDefault();
 
+        // Suponer inicialmente que todos los campos son válidos
         let valido = true;
 
+        // Ejecutar cada función de validación y marcar el formulario como inválido si alguna falla
         if (!validarNombre()) {
             valido = false;
         }
@@ -178,16 +193,19 @@ document.addEventListener('DOMContentLoaded', function() {
             valido = false;
         }
 
+        // Si todas las validaciones fueron correctas, generar y mostrar la carta
         if (valido) {
             mostrarCarta();
         }
     });
 
-    // Volver a escribir otra carta
+    // Permitir que el usuario vuelva a completar una nueva carta
     document.getElementById('otraCarta').addEventListener('click', function() {
 
+        // Restablecer los campos del formulario a sus valores iniciales
         form.reset();
 
+        // Limpiar los mensajes de error anteriores
         document.getElementById('error-nombre').textContent = '';
         document.getElementById('error-email').textContent = '';
         document.getElementById('error-motivo').textContent = '';
@@ -195,11 +213,14 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('error-mensaje').textContent = '';
         document.getElementById('error-acepto').textContent = '';
 
+        // Reiniciar el contador de caracteres
         contador.textContent = '0 / ' + MAX;
 
+        // Ocultar la carta y volver a mostrar el formulario
         carta.hidden = true;
         form.hidden = false;
 
+        // Colocar el cursor nuevamente en el campo del nombre
         form.elements.nombre.focus();
     });
 
