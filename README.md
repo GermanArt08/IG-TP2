@@ -15,7 +15,7 @@ Proyecto académico que presenta la vida, la trayectoria y las obras de Miguel �
 
 - [Sitio publicado en GitHub Pages](https://germanart08.github.io/IG-TP2/)
 - [Repositorio en GitHub](https://github.com/GermanArt08/IG-TP2)
-- **Documentación completa en PDF:** pendiente de incorporar al repositorio. Cuando esté disponible, agregar aquí el enlace al archivo.
+- [Documentacion](/IG%20TP2.pdf)
 
 ## Descripción del sitio
 
