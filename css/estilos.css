@@ -266,41 +266,62 @@ main span { color: var(--bordo-principal); font-weight: 600; }
 /* Botones: a lo ancho en pantallas chicas */
 .btn-renacimiento { display: inline-block; font-size: 0.9rem; text-decoration: none; cursor: pointer; }
 
-/* Trayectoria: recorrido vertical */
-.recorrido { margin-top: 2rem; padding-left: 2rem; border-left: 3px solid var(--dorado-acento); }
-.recorrido p {
+/* Trayectoria: tarjetas centradas a ambos lados de una línea vertical */
+.recorrido { max-width: 74rem; margin: 2rem auto; position: relative; }
+.recorrido::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: var(--dorado-acento);
+  transform: translateX(-50%);
+}
+.recorrido-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10rem minmax(0, 1fr);
+  align-items: start;
   position: relative;
+  margin-bottom: 1.5rem;
+}
+.recorrido-anio {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+  padding: 0.2rem 0.45rem;
+  background-color: var(--crema-fondo);
+  color: var(--bordo-principal);
+  font-family: var(--fuente-titulo);
+  font-size: 1.55rem;
+  line-height: 1.2;
+  text-align: center;
+}
+.recorrido-tarjeta {
   background-color: var(--crema-tarjeta);
   border: 1px solid var(--dorado-acento);
   border-radius: 4px;
   padding: 1rem 1.2rem;
-  margin-bottom: 1.25rem;
 }
-.recorrido p::before {
-  content: "";
-  position: absolute;
-  left: calc(-2rem - 9px);
-  top: 1.5rem;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background-color: var(--bordo-principal);
-  border: 3px solid var(--crema-fondo);
-  box-shadow: 0 0 0 2px var(--dorado-acento);
-}
-.recorrido strong { display: block; font-family: var(--fuente-titulo); color: var(--bordo-principal); font-size: 1.05rem; margin-bottom: 0.25rem; }
+.recorrido-tarjeta h2 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+.recorrido-tarjeta p { margin: 0; }
+.recorrido-item.izquierda .recorrido-tarjeta { grid-column: 1; grid-row: 1; }
+.recorrido-item.derecha .recorrido-tarjeta { grid-column: 3; grid-row: 1; }
 
 /* Referencias modernas */
-.referencia {
-  background-color: var(--crema-tarjeta);
-  border: 1px solid var(--dorado-acento);
-  border-left: 6px solid var(--bordo-principal);
-  border-radius: 4px;
-  padding: 1.25rem 1.5rem;
-  margin-bottom: 1.5rem;
-}
+.referencia { background-color: var(--crema-tarjeta); }
+.referencia .card-body { padding: 1.5rem; }
 .referencia h2 { font-size: 1.3rem; margin-top: 0; }
 .referencia p:last-child { margin-bottom: 0; }
+.referencia .card-img-container { height: 20rem; }
+.referencia .card-img-container a { display: block; width: 100%; height: 100%; }
+.referencia .card-img-container img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.referencia .card-img-container img[src*="/referencias/michael-jackson.jpg"] { object-position: center top; }
+.referencia .card-img-container.et-imagen { height: auto; }
+.referencia .card-img-container.et-imagen a { height: auto; }
+.referencia .card-img-container.et-imagen img { height: auto; object-fit: contain; }
 
 /* Contacto */
 .formulario-carta, .carta, .credito-bloque {
@@ -394,7 +415,7 @@ textarea:focus-visible, .carta:focus-visible { outline: 3px solid var(--dorado-t
   border: 0.1rem solid var(--dorado-acento);
   border-radius: 0.5rem;
 }
-@media (max-width: 767.98px) {
+@media (max-width: 900px) {
   .navbar .dropdown-menu { background: transparent; border: 0; padding-left: 0.75rem; }
   .navbar .nav-link { padding: 0.6rem 0; }
   .lineaTiempo { height: 30rem; }
@@ -403,8 +424,14 @@ textarea:focus-visible, .carta:focus-visible { outline: 3px solid var(--dorado-t
 }
 @media (max-width: 575.98px) {
   .selector-vista .btn-renacimiento, .btn-group .btn-renacimiento { flex: 1 1 100%; width: 100%; }
-  .recorrido { padding-left: 1.25rem; }
-  .recorrido p::before { left: calc(-1.25rem - 9px); }
+  .recorrido { padding-left: 0; }
+  .recorrido::before { left: 2.6rem; }
+  .recorrido-item { grid-template-columns: 5.2rem minmax(0, 1fr); margin-bottom: 1rem; }
+  .recorrido-anio { grid-column: 1; grid-row: 1; font-size: 0.8rem; padding: 0.2rem; }
+  .recorrido-item.izquierda .recorrido-tarjeta,
+  .recorrido-item.derecha .recorrido-tarjeta { grid-column: 2; grid-row: 1; }
+  .referencia .card-body { padding: 1rem; }
+  .referencia .card-img-container { height: 16rem; }
   .formulario-carta, .carta, .credito-bloque { padding: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {

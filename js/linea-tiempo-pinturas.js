@@ -28,7 +28,7 @@ const pinturas = [
     title: "Madonna de Mánchester",
     subtitle: "Hacia 1497 · Obra inacabada",
     from: { year: 1497 },
-    imageUrl: new URL("img/pinturas/madonna.jpeg", document.baseURI).href,
+    imageUrl: new URL("../../img/pinturas/madonna.jpeg", document.baseURI).href,
     cardLayout: "portrait"
   },
   {
@@ -37,7 +37,7 @@ const pinturas = [
     subtitle: "1505–1506 · Sagrada Familia · Uffizi, Florencia",
     from: { year: 1505 },
     to: { year: 1506 },
-    imageUrl: new URL("img/pinturas/tondo_doni.jpeg", document.baseURI).href,
+    imageUrl: new URL("../../img/pinturas/tondo_doni.jpeg", document.baseURI).href,
     cardLayout: "portrait"
   },
   {
@@ -46,7 +46,7 @@ const pinturas = [
     subtitle: "1508–1512 · Frescos del techo de la Capilla Sixtina",
     from: { year: 1508 },
     to: { year: 1512 },
-    imageUrl: new URL("img/pinturas/boveda_de_la_capilla_sixtina.jpg", document.baseURI).href,
+    imageUrl: new URL("../../img/pinturas/boveda_de_la_capilla_sixtina.jpg", document.baseURI).href,
     cardLayout: "portrait"
   },
   {
@@ -54,7 +54,7 @@ const pinturas = [
     title: "El Pecado Original y la expulsión del Paraíso",
     subtitle: "Hacia 1510 · Escena de la bóveda de la Capilla Sixtina",
     from: { year: 1510 },
-    imageUrl: new URL("img//pinturas/pecado_original.jpeg", document.baseURI).href,
+    imageUrl: new URL("../../img/pinturas/pecado_original.jpeg", document.baseURI).href,
     cardLayout: "portrait"
   },
   {
@@ -62,7 +62,7 @@ const pinturas = [
     title: "La Creación de Adán",
     subtitle: "Hacia 1511 · Fresco de la bóveda de la Capilla Sixtina",
     from: { year: 1511 },
-    imageUrl: new URL("img/pinturas/creacion_de_adan.jpeg", document.baseURI).href,
+    imageUrl: new URL("../../img/pinturas/creacion_de_adan.jpeg", document.baseURI).href,
     cardLayout: "portrait"
   },
   {
@@ -71,7 +71,7 @@ const pinturas = [
     subtitle: "1536–1541 · Muro del altar de la Capilla Sixtina",
     from: { year: 1536 },
     to: { year: 1541 },
-    imageUrl: new URL("img/pinturas/juicio_final.jpg", document.baseURI).href,
+    imageUrl: new URL("../../img/pinturas/juicio_final.jpg", document.baseURI).href,
     cardLayout: "portrait"
   },
   {
@@ -80,7 +80,7 @@ const pinturas = [
     subtitle: "1542–1545 · Capilla Paulina, Vaticano",
     from: { year: 1542 },
     to: { year: 1545 },
-    imageUrl: new URL("img/pinturas/conversion_sanpablo.jpg", document.baseURI).href,
+    imageUrl: new URL("../../img/pinturas/conversion_sanpablo.jpg", document.baseURI).href,
     cardLayout: "portrait"
   },
   {
@@ -89,7 +89,7 @@ const pinturas = [
     subtitle: "1546–1550 · Capilla Paulina, Vaticano",
     from: { year: 1546 },
     to: { year: 1550 },
-    imageUrl: new URL("img/pinturas/crucificion_de_sanpedro.jpg", document.baseURI).href,
+    imageUrl: new URL("../../img/pinturas/crucificion_de_sanpedro.jpg", document.baseURI).href,
     cardLayout: "portrait"
   },
   {
@@ -105,7 +105,12 @@ lineaTiempo.load(pinturas);
 
 // .on() registra una acción para un evento de Histropedia.
 // article-dblclick ocurre cuando se hace doble clic sobre una tarjeta.
-lineaTiempo.on("article-dblclick", (articulo) => {
+// En celulares, un toque abre la imagen; en computadora se conserva el doble clic.
+const eventoAmpliar = window.matchMedia("(pointer: coarse)").matches
+  ? "article-click"
+  : "article-dblclick";
+
+lineaTiempo.on(eventoAmpliar, (articulo) => {
   
   const obra = articulo.data;// articulo.data contiene los datos originales de esa obra: título, imagen y subtítulo.
 
@@ -149,7 +154,7 @@ const botonCerrarAviso = document.getElementById("cerrarAvisoOrientacion");
 // Comprueba el ancho y la orientación y muestra el aviso solo en celulares verticales.
 function revisarOrientacion() {
   const celularVertical =
-    window.matchMedia("(max-width: 767px)").matches &&
+    window.matchMedia("(max-width: 900px)").matches &&
     window.matchMedia("(orientation: portrait)").matches;
 
   aviso.hidden = !celularVertical;

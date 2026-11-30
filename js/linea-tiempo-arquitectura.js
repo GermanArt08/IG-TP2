@@ -29,7 +29,7 @@ const proyectos = [
     subtitle: "Encargo de 1516 · Proyecto abandonado antes de construirse",
     from: { year: 1516 },
     to: { year: 1519 },
-    imageUrl: new URL("img/arquitectura/fachada-san-lorenzo.jpg", document.baseURI).href,
+    imageUrl: new URL("../../img/arquitectura/fachada-san-lorenzo.jpg", document.baseURI).href,
     cardLayout: "portrait"
   },
   {
@@ -38,7 +38,7 @@ const proyectos = [
     subtitle: "Desde 1520 · Capilla funeraria de los Médici",
     from: { year: 1520 },
     to: { year: 1534 },
-    imageUrl: new URL("img/arquitectura/sacristia-nueva.jpg", document.baseURI).href,
+    imageUrl: new URL("../../img/arquitectura/sacristia-nueva.jpg", document.baseURI).href,
     cardLayout: "portrait"
   },
   {
@@ -47,7 +47,7 @@ const proyectos = [
     subtitle: "Encargo de 1524 · La escalera fue terminada por Ammannati en 1560",
     from: { year: 1524 },
     to: { year: 1534 },
-    imageUrl: new URL("img/arquitectura/biblioteca-laurenziana.jpg", document.baseURI).href,
+    imageUrl: new URL("../../img/arquitectura/biblioteca-laurenziana.jpg", document.baseURI).href,
     cardLayout: "portrait"
   },
   {
@@ -55,7 +55,7 @@ const proyectos = [
     title: "Plaza del Campidoglio",
     subtitle: "Reordenación encargada en 1546 · El proyecto se completó después de su muerte",
     from: { year: 1546 },
-    imageUrl: new URL("img/arquitectura/campidoglio.jpg", document.baseURI).href,
+    imageUrl: new URL("../../img/arquitectura/campidoglio.jpg", document.baseURI).href,
     cardLayout: "portrait"
   },
   {
@@ -63,7 +63,7 @@ const proyectos = [
     title: "Palazzo Farnese",
     subtitle: "Miguel Ángel se hizo cargo de las obras en 1546",
     from: { year: 1546 },
-    imageUrl: new URL("img/arquitectura/palazzo-farnese.jpg", document.baseURI).href,
+    imageUrl: new URL("../../img/arquitectura/palazzo-farnese.jpg", document.baseURI).href,
     cardLayout: "portrait"
   },
   {
@@ -72,7 +72,7 @@ const proyectos = [
     subtitle: "Director de las obras desde 1546 hasta 1564 · La cúpula se construyó después",
     from: { year: 1546 },
     to: { year: 1564 },
-    imageUrl: new URL("img/arquitectura/basilica-san-pedro.jpg", document.baseURI).href,
+    imageUrl: new URL("../../img/arquitectura/basilica-san-pedro.jpg", document.baseURI).href,
     cardLayout: "portrait"
   },
   {
@@ -80,7 +80,7 @@ const proyectos = [
     title: "San Giovanni dei Fiorentini",
     subtitle: "Proyecto de 1559 · El diseño de Miguel Ángel no llegó a construirse",
     from: { year: 1559 },
-    imageUrl: new URL("img/arquitectura/san-giovanni-fiorentini.jpg", document.baseURI).href,
+    imageUrl: new URL("../../img/arquitectura/san-giovanni-fiorentini.jpg", document.baseURI).href,
     cardLayout: "portrait"
   },
   {
@@ -88,7 +88,7 @@ const proyectos = [
     title: "Santa Maria degli Angeli",
     subtitle: "Proyecto de 1563 · Transformación de las termas de Diocleciano",
     from: { year: 1563 },
-    imageUrl: new URL("img/arquitectura/santa-maria-angeli.jpg", document.baseURI).href,
+    imageUrl: new URL("../../img/arquitectura/santa-maria-angeli.jpg", document.baseURI).href,
     cardLayout: "portrait"
   },
   {
@@ -104,7 +104,12 @@ lineaTiempo.load(proyectos);
 
 // .on() registra una acción para un evento de Histropedia.
 // article-dblclick ocurre cuando se hace doble clic sobre una tarjeta.
-lineaTiempo.on("article-dblclick", (articulo) => {
+// En celulares, un toque abre la imagen; en computadora se conserva el doble clic.
+const eventoAmpliar = window.matchMedia("(pointer: coarse)").matches
+  ? "article-click"
+  : "article-dblclick";
+
+lineaTiempo.on(eventoAmpliar, (articulo) => {
   
   const obra = articulo.data;// articulo.data contiene los datos originales de esa obra: título, imagen y subtítulo.
 
@@ -149,7 +154,7 @@ const botonCerrarAviso = document.getElementById("cerrarAvisoOrientacion");
 // Comprueba el ancho y la orientación y muestra el aviso solo en celulares verticales.
 function revisarOrientacion() {
   const celularVertical =
-    window.matchMedia("(max-width: 767px)").matches &&
+    window.matchMedia("(max-width: 900px)").matches &&
     window.matchMedia("(orientation: portrait)").matches;
 
   aviso.hidden = !celularVertical;

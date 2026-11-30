@@ -29,7 +29,7 @@ const esculturas = [
       subtitle: "1494–1495 · Mármol · Bolonia",
       from: { year: 1494 },
       to: { year: 1495 },
-      imageUrl: new URL("img/esculturas/angel-arrodillado.jpg", document.baseURI).href,
+      imageUrl: new URL("../../img/esculturas/angel-arrodillado.jpg", document.baseURI).href,
       cardLayout: "portrait"
     },
     {
@@ -38,7 +38,7 @@ const esculturas = [
       subtitle: "1494–1495 · Mármol · Bolonia",
       from: { year: 1494 },
       to: { year: 1495 },
-      imageUrl: new URL("img/esculturas/san-proculo.jpg", document.baseURI).href,
+      imageUrl: new URL("../../img/esculturas/san-proculo.jpg", document.baseURI).href,
       cardLayout: "portrait"
     },
     {
@@ -47,7 +47,7 @@ const esculturas = [
       subtitle: "1494–1496 · Una de sus primeras esculturas",
       from: { year: 1494 },
       to: { year: 1496 },
-      imageUrl: new URL("img/esculturas/cupido.jpg", document.baseURI).href,
+      imageUrl: new URL("../../img/esculturas/cupido.jpg", document.baseURI).href,
       cardLayout: "portrait"
     },
     {
@@ -56,7 +56,7 @@ const esculturas = [
       subtitle: "1496–1497 · Dios romano del vino",
       from: { year: 1496 },
       to: { year: 1497 },
-      imageUrl: new URL("img/esculturas/baco.jpg", document.baseURI).href,
+      imageUrl: new URL("../../img/esculturas/baco.jpg", document.baseURI).href,
       cardLayout: "portrait"
     },
     {
@@ -65,7 +65,7 @@ const esculturas = [
       subtitle: "1499–1500 · Basílica de San Pedro, Roma",
       from: { year: 1499 },
       to: { year: 1500 },
-      imageUrl: new URL("img/esculturas/piedad-vaticana.jpg", document.baseURI).href,
+      imageUrl: new URL("../../img/esculturas/piedad-vaticana.jpg", document.baseURI).href,
       cardLayout: "portrait"
     },
     {
@@ -74,7 +74,7 @@ const esculturas = [
       subtitle: "1501–1504 · Mármol · Florencia",
       from: { year: 1501 },
       to: { year: 1504 },
-      imageUrl: new URL("img/esculturas/david.jpg", document.baseURI).href,
+      imageUrl: new URL("../../img/esculturas/david.jpg", document.baseURI).href,
       cardLayout: "portrait"
     },
     {
@@ -83,7 +83,7 @@ const esculturas = [
       subtitle: "1501–1504 · Mármol · Brujas",
       from: { year: 1501 },
       to: { year: 1504 },
-      imageUrl: new URL("img/esculturas/madonna-brujas.jpg", document.baseURI).href,
+      imageUrl: new URL("../../img/esculturas/madonna-brujas.jpg", document.baseURI).href,
       cardLayout: "portrait"
     },
     {
@@ -92,7 +92,7 @@ const esculturas = [
       subtitle: "1503–1506 · Relieve circular en mármol",
       from: { year: 1503 },
       to: { year: 1506 },
-      imageUrl: new URL("img/esculturas/tondo-taddei.jpg", document.baseURI).href,
+      imageUrl: new URL("../../img/esculturas/tondo-taddei.jpg", document.baseURI).href,
       cardLayout: "portrait"
     },
     {
@@ -101,7 +101,7 @@ const esculturas = [
       subtitle: "1505–1545 · Proyecto escultórico de larga duración",
       from: { year: 1505 },
       to: { year: 1545 },
-      imageUrl: new URL("img/esculturas/tumba-julio-segundo.jpg", document.baseURI).href,
+      imageUrl: new URL("../../img/esculturas/tumba-julio-segundo.jpg", document.baseURI).href,
       cardLayout: "portrait"
     },
     {
@@ -110,7 +110,7 @@ const esculturas = [
       subtitle: "1513–1515 · Diseñado para la tumba de Julio II",
       from: { year: 1513 },
       to: { year: 1515 },
-      imageUrl: new URL("img/esculturas/moises.jpg", document.baseURI).href,
+      imageUrl: new URL("../../img/esculturas/moises.jpg", document.baseURI).href,
       cardLayout: "portrait"
     },
     {
@@ -119,7 +119,7 @@ const esculturas = [
       subtitle: "1513–1520 · Obra destinada a la tumba de Julio II",
       from: { year: 1513 },
       to: { year: 1520 },
-      imageUrl: new URL("img/esculturas/esclavo.jpg", document.baseURI).href,
+      imageUrl: new URL("../../img/esculturas/esclavo.jpg", document.baseURI).href,
       cardLayout: "portrait"
     },
     {
@@ -128,7 +128,7 @@ const esculturas = [
       subtitle: "1520–1534 · Florencia",
       from: { year: 1520 },
       to: { year: 1534 },
-      imageUrl: new URL("img/esculturas/capilla-medici.jpg", document.baseURI).href,
+      imageUrl: new URL("../../img/esculturas/capilla-medici.jpg", document.baseURI).href,
       cardLayout: "portrait"
     },
     {
@@ -136,7 +136,7 @@ const esculturas = [
       title: "Piedad florentina",
       subtitle: "Hacia 1550 · Obra inacabada",
       from: { year: 1550 },
-      imageUrl: new URL("img/esculturas/piedad-florentina.jpg", document.baseURI).href,
+      imageUrl: new URL("../../img/esculturas/piedad-florentina.jpg", document.baseURI).href,
       cardLayout: "portrait"
     },
     {
@@ -152,7 +152,12 @@ lineaTiempo.load(esculturas);
 
 // .on() registra una acción para un evento de Histropedia.
 // article-dblclick ocurre cuando se hace doble clic sobre una tarjeta.
-lineaTiempo.on("article-dblclick", (articulo) => {
+// En celulares, un toque abre la imagen; en computadora se conserva el doble clic.
+const eventoAmpliar = window.matchMedia("(pointer: coarse)").matches
+  ? "article-click"
+  : "article-dblclick";
+
+lineaTiempo.on(eventoAmpliar, (articulo) => {
 const obra = articulo.data;
 
   if (obra.imageUrl) {
@@ -197,7 +202,7 @@ const botonCerrarAviso = document.getElementById("cerrarAvisoOrientacion");
 // Comprueba el ancho y la orientación y muestra el aviso solo en celulares verticales.
 function revisarOrientacion() {
   const celularVertical =
-    window.matchMedia("(max-width: 767px)").matches &&
+    window.matchMedia("(max-width: 900px)").matches &&
     window.matchMedia("(orientation: portrait)").matches;
 
   aviso.hidden = !celularVertical;

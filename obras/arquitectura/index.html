@@ -17,27 +17,27 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"/>
 
   <!-- 3. Estilos propios -->
-  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="../../css/estilos.css">
 </head>
 <body class="renacimiento-bg">
 
     <!--Menú de navegación-->
     <nav class="navbar navbar-expand-md navbar-dark bg-bordo border-bottom-dorado">
     <div class="container-fluid">
-      <a class="navbar-brand marca-renacimiento" href="index.html">Miguel Ángel</a>
+      <a class="navbar-brand marca-renacimiento" href="../../index.html">Miguel Ángel</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../index.html">Inicio</a></li>
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               Pasado y presente
             </a>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="trayectoria.html">Trayectoria</a></li>
-                <li><a class="dropdown-item" href="referencias.html">Referencias modernas</a></li>
+                <li><a class="dropdown-item" href="../../pasado-y-presente/trayectoria/index.html">Trayectoria</a></li>
+                <li><a class="dropdown-item" href="../../pasado-y-presente/referencias/index.html">Referencias modernas</a></li>
               </ul>
           </li>
           <li class="nav-item dropdown">
@@ -45,13 +45,13 @@
               Obras
             </a>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="arquitectura.html">Arquitectura</a></li>
-                <li><a class="dropdown-item" href="esculturas.html">Esculturas</a></li>
-                <li><a class="dropdown-item" href="pinturas.html">Pinturas</a></li>
+                <li><a class="dropdown-item" href="../../obras/arquitectura/index.html">Arquitectura</a></li>
+                <li><a class="dropdown-item" href="../../obras/esculturas/index.html">Esculturas</a></li>
+                <li><a class="dropdown-item" href="../../obras/pinturas/index.html">Pinturas</a></li>
               </ul>
         </li>
-          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
-          <li class="nav-item"><a class="nav-link" href="creditos.html">Créditos</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../sitio/contacto/index.html">Contacto</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../sitio/creditos/index.html">Créditos</a></li>
         </ul>
       </div>
     </div>
@@ -94,10 +94,16 @@
                 <li><strong>Recorrer:</strong> hacé clic en el fondo y arrastrá hacia los costados.</li>
                 <li><strong>Mover una obra:</strong> hacé clic una vez sobre una tarjeta y arrastrala.</li>
                 <li><strong>Zoom:</strong> girá la rueda del mouse sobre la línea..</li>
-                <li><strong>Ampliar:</strong> hacé doble clic sobre una tarjeta con imagen para verla en grande. Se cierra con la X o con Esc.</li>
+                <li><strong>Ampliar:</strong> tocá una tarjeta con imagen para ampliarla en el celular; en computadora, hacé doble clic. Se cierra con la X o con Esc.</li>
               </ul>
             </div>
 
+            <div id="avisoOrientacion" class="aviso-orientacion" hidden>
+              <div class="contenido-aviso">
+                <p>Para explorar mejor la línea del tiempo, girá el celular a posición horizontal.</p>
+                <button type="button" id="cerrarAvisoOrientacion" class="btn-renacimiento">Continuar así</button>
+              </div>
+            </div>
             <div id="lineaTiempoArquitectura" class="lineaTiempo"></div>
           </div>
         </div>
@@ -113,49 +119,49 @@
 
           <!--Obra 1-->
           <div class="col-12 col-md-6 col-lg-4 obra-card" data-category="florencia"><div class="tarjeta-renacimiento">
-            <a href="img/arquitectura/fachada-san-lorenzo.jpg" data-fancybox="galeria" data-caption="Fachada de San Lorenzo, encargo de 1516; proyecto no construido."><div class="img-contenedor"><img src="img/arquitectura/fachada-san-lorenzo.jpg" alt="Modelo de la fachada de San Lorenzo" class="img-fluid" loading="lazy"></div></a>
+            <a href="../../img/arquitectura/fachada-san-lorenzo.jpg" data-fancybox="galeria" data-caption="Fachada de San Lorenzo, encargo de 1516; proyecto no construido."><div class="img-contenedor"><img src="../../img/arquitectura/fachada-san-lorenzo.jpg" alt="Modelo de la fachada de San Lorenzo" class="img-fluid" loading="lazy"></div></a>
             <div class="tarjeta-cuerpo"><h3>Fachada de San Lorenzo</h3><p class="obra-tecnica">Encargo de 1516 · Proyecto no realizado</p><p>Miguel Ángel diseñó una fachada monumental para la iglesia florentina de los Médici, pero la obra fue abandonada.</p></div>
           </div></div>
 
           <!--Obra 2-->
           <div class="col-12 col-md-6 col-lg-4 obra-card" data-category="florencia"><div class="tarjeta-renacimiento">
-            <a href="img/arquitectura/sacristia-nueva.jpg" data-fancybox="galeria" data-caption="Sacristía Nueva de San Lorenzo, iniciada en 1520."><div class="img-contenedor"><img src="img/arquitectura/sacristia-nueva.jpg" alt="Sacristía Nueva de San Lorenzo" class="img-fluid" loading="lazy"></div></a>
+            <a href="../../img/arquitectura/sacristia-nueva.jpg" data-fancybox="galeria" data-caption="Sacristía Nueva de San Lorenzo, iniciada en 1520."><div class="img-contenedor"><img src="../../img/arquitectura/sacristia-nueva.jpg" alt="Sacristía Nueva de San Lorenzo" class="img-fluid" loading="lazy"></div></a>
             <div class="tarjeta-cuerpo"><h3>Sacristía Nueva</h3><p class="obra-tecnica">Desde 1520 · Florencia</p><p>Capilla funeraria de los Médici en la iglesia de San Lorenzo, donde arquitectura y escultura forman un conjunto.</p></div>
           </div></div>
 
           <!--Obra 3-->
           <div class="col-12 col-md-6 col-lg-4 obra-card" data-category="florencia"><div class="tarjeta-renacimiento">
-            <a href="img/arquitectura/biblioteca-laurenziana.jpg" data-fancybox="galeria" data-caption="Biblioteca Laurenziana, encargada en 1524; la escalera fue completada por Ammannati."><div class="img-contenedor"><img src="img/arquitectura/biblioteca-laurenziana.jpg" alt="Vestíbulo y escalera de la Biblioteca Laurenziana" class="img-fluid" loading="lazy"></div></a>
+            <a href="../../img/arquitectura/biblioteca-laurenziana.jpg" data-fancybox="galeria" data-caption="Biblioteca Laurenziana, encargada en 1524; la escalera fue completada por Ammannati."><div class="img-contenedor"><img src="../../img/arquitectura/biblioteca-laurenziana.jpg" alt="Vestíbulo y escalera de la Biblioteca Laurenziana" class="img-fluid" loading="lazy"></div></a>
             <div class="tarjeta-cuerpo"><h3>Biblioteca Laurenziana</h3><p class="obra-tecnica">Desde 1524 · Florencia</p><p>El vestíbulo y su escalera destacan por sus formas dinámicas. Ammannati completó la escalera siguiendo los planos de Miguel Ángel.</p></div>
           </div></div>
 
           <!--Obra 4-->
           <div class="col-12 col-md-6 col-lg-4 obra-card" data-category="roma"><div class="tarjeta-renacimiento">
-            <a href="img/arquitectura/campidoglio.jpg" data-fancybox="galeria" data-caption="Reordenación de la plaza del Campidoglio, encargada en 1546."><div class="img-contenedor"><img src="img/arquitectura/campidoglio.jpg" alt="Plaza del Campidoglio en Roma" class="img-fluid" loading="lazy"></div></a>
+            <a href="../../img/arquitectura/campidoglio.jpg" data-fancybox="galeria" data-caption="Reordenación de la plaza del Campidoglio, encargada en 1546."><div class="img-contenedor"><img src="../../img/arquitectura/campidoglio.jpg" alt="Plaza del Campidoglio en Roma" class="img-fluid" loading="lazy"></div></a>
             <div class="tarjeta-cuerpo"><h3>Plaza del Campidoglio</h3><p class="obra-tecnica">Desde 1546 · Roma</p><p>Reorganizó la plaza con una composición trapezoidal y un diseño ovalado para el pavimento. El conjunto se completó después de su muerte.</p></div>
           </div></div>
 
           <!--Obra 5-->
           <div class="col-12 col-md-6 col-lg-4 obra-card" data-category="roma"><div class="tarjeta-renacimiento">
-            <a href="img/arquitectura/palazzo-farnese.jpg" data-fancybox="galeria" data-caption="Palazzo Farnese, obras asumidas por Miguel Ángel desde 1546."><div class="img-contenedor"><img src="img/arquitectura/palazzo-farnese.jpg" alt="Fachada del Palazzo Farnese en Roma" class="img-fluid" loading="lazy"></div></a>
+            <a href="../../img/arquitectura/palazzo-farnese.jpg" data-fancybox="galeria" data-caption="Palazzo Farnese, obras asumidas por Miguel Ángel desde 1546."><div class="img-contenedor"><img src="../../img/arquitectura/palazzo-farnese.jpg" alt="Fachada del Palazzo Farnese en Roma" class="img-fluid" loading="lazy"></div></a>
             <div class="tarjeta-cuerpo"><h3>Palazzo Farnese</h3><p class="obra-tecnica">Desde 1546 · Roma</p><p>Se hizo cargo de las obras del palacio y diseñó, entre otros elementos, su gran cornisa y el escudo central.</p></div>
           </div></div>
 
           <!--Obra 6-->
           <div class="col-12 col-md-6 col-lg-4 obra-card" data-category="roma"><div class="tarjeta-renacimiento">
-            <a href="img/arquitectura/basilica-san-pedro.jpg" data-fancybox="galeria" data-caption="Basílica de San Pedro, Miguel Ángel dirigió las obras desde 1546 hasta 1564."><div class="img-contenedor"><img src="img/arquitectura/basilica-san-pedro.jpg" alt="Cúpula de la Basílica de San Pedro" class="img-fluid" loading="lazy"></div></a>
+            <a href="../../img/arquitectura/basilica-san-pedro.jpg" data-fancybox="galeria" data-caption="Basílica de San Pedro, Miguel Ángel dirigió las obras desde 1546 hasta 1564."><div class="img-contenedor"><img src="../../img/arquitectura/basilica-san-pedro.jpg" alt="Cúpula de la Basílica de San Pedro" class="img-fluid" loading="lazy"></div></a>
             <div class="tarjeta-cuerpo"><h3>Basílica de San Pedro</h3><p class="obra-tecnica">Desde 1546 · Vaticano</p><p>Revisó el proyecto para reforzar la estructura y diseñó la cúpula, construida después de su muerte.</p></div>
           </div></div>
 
           <!--Obra 7-->
           <div class="col-12 col-md-6 col-lg-4 obra-card" data-category="roma"><div class="tarjeta-renacimiento">
-            <a href="img/arquitectura/san-giovanni-fiorentini.jpg" data-fancybox="galeria" data-caption="Proyecto para San Giovanni dei Fiorentini (1559), no construido."><div class="img-contenedor"><img src="img/arquitectura/san-giovanni-fiorentini.jpg" alt="Proyecto arquitectónico de San Giovanni dei Fiorentini" class="img-fluid" loading="lazy"></div></a>
+            <a href="../../img/arquitectura/san-giovanni-fiorentini.jpg" data-fancybox="galeria" data-caption="Proyecto para San Giovanni dei Fiorentini (1559), no construido."><div class="img-contenedor"><img src="../../img/arquitectura/san-giovanni-fiorentini.jpg" alt="Proyecto arquitectónico de San Giovanni dei Fiorentini" class="img-fluid" loading="lazy"></div></a>
             <div class="tarjeta-cuerpo"><h3>San Giovanni dei Fiorentini</h3><p class="obra-tecnica">Proyecto de 1559 · No construido</p><p>Diseñó una planta compleja con espacios ovalados y rectangulares, pero su propuesta no llegó a realizarse.</p></div>
           </div></div>
 
           <!--Obra 8-->
           <div class="col-12 col-md-6 col-lg-4 obra-card" data-category="roma"><div class="tarjeta-renacimiento">
-            <a href="img/arquitectura/santa-maria-angeli.jpg" data-fancybox="galeria" data-caption="Santa Maria degli Angeli, proyecto de transformación iniciado en 1563."><div class="img-contenedor"><img src="img/arquitectura/santa-maria-angeli.jpg" alt="Interior de Santa Maria degli Angeli en Roma" class="img-fluid" loading="lazy"></div></a>
+            <a href="../../img/arquitectura/santa-maria-angeli.jpg" data-fancybox="galeria" data-caption="Santa Maria degli Angeli, proyecto de transformación iniciado en 1563."><div class="img-contenedor"><img src="../../img/arquitectura/santa-maria-angeli.jpg" alt="Interior de Santa Maria degli Angeli en Roma" class="img-fluid" loading="lazy"></div></a>
             <div class="tarjeta-cuerpo"><h3>Santa Maria degli Angeli</h3><p class="obra-tecnica">Desde 1563 · Roma</p><p>Adaptó parte de las antiguas termas de Diocleciano para crear una iglesia que aprovechara sus grandes espacios.</p></div>
           </div></div>
         </div></div>
@@ -180,10 +186,10 @@
         <nav class="col-12 col-sm-6 col-md-4" aria-label="Este sitio">
           <h2 class="pie-titulo">Este sitio</h2>
           <ul class="pie-lista">
-            <li><a href="contacto.html">Escribile al maestro</a></li>
-            <li><a href="trayectoria.html">Trayectoria</a></li>
-            <li><a href="referencias.html">Referencias modernas</a></li>
-            <li><a href="creditos.html">Créditos</a></li>
+            <li><a href="../../sitio/contacto/index.html">Escribile al maestro</a></li>
+            <li><a href="../../pasado-y-presente/trayectoria/index.html">Trayectoria</a></li>
+            <li><a href="../../pasado-y-presente/referencias/index.html">Referencias modernas</a></li>
+            <li><a href="../../sitio/creditos/index.html">Créditos</a></li>
           </ul>
         </nav>
       </div>
@@ -195,7 +201,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/histropediajs@1.7.0"></script>
-  <script src="js/linea-tiempo-arquitectura.js"></script>
-  <script src="js/script.js"></script>
+  <script src="../../js/linea-tiempo-arquitectura.js"></script>
+  <script src="../../js/script.js"></script>
 </body>
 </html>
