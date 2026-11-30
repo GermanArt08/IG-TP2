@@ -19,34 +19,34 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Obtener todos los botones de filtros y todas las tarjetas de obras
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  const workItems = document.querySelectorAll('.obra-card');
+  const botonesFiltro = document.querySelectorAll('.filter-btn');
+  const obras = document.querySelectorAll('.obra-card');
 
   // Recorrer cada botón para agregarle un evento de clic
-  filterButtons.forEach(button => {
-    button.addEventListener('click', () => {
+  botonesFiltro.forEach(boton => {
+    boton.addEventListener('click', () => {
 
       // Quitar el estado activo de todos los botones
       // También actualizar el atributo que indica que no están seleccionados
-      filterButtons.forEach(btn => {
-        btn.classList.remove('active');
-        btn.setAttribute('aria-pressed', 'false');
+      botonesFiltro.forEach(botonFiltro => {
+        botonFiltro.classList.remove('active');
+        botonFiltro.setAttribute('aria-pressed', 'false');
       });
 
       // Marcar como activo el botón que acaba de pulsar el usuario
-      button.classList.add('active');
-      button.setAttribute('aria-pressed', 'true');
+      boton.classList.add('active');
+      boton.setAttribute('aria-pressed', 'true');
 
       // Obtener la categoría indicada en el atributo data-filter del botón
-      const filterValue = button.getAttribute("data-filter");
+      const valorFiltro = boton.getAttribute("data-filter");
 
       // Recorrer todas las obras para decidir cuáles deben mostrarse
-      workItems.forEach(item => {
-        const itemCategory = item.getAttribute("data-category");
+      obras.forEach(obra => {
+        const categoriaObra = obra.getAttribute("data-category");
 
         // Mostrar todas las obras si el filtro es 'all'
         // De lo contrario, mostrar solamente las que coincidan con la categoría seleccionada
-        item.hidden = filterValue !== 'all' && itemCategory !== filterValue;
+        obra.hidden = valorFiltro !== 'all' && categoriaObra !== valorFiltro;
       });
 
     });
