@@ -55,36 +55,6 @@ No se utiliza una API propia ni una API que requiera una clave. El mapa obtiene 
 
 ## Organización de archivos
 
-```text
-IG-TP2/
-├── index.html
-├── obras/
-│   ├── arquitectura/index.html
-│   ├── esculturas/index.html
-│   ├── pinturas/index.html
-│   └── lugares/index.html
-├── pasado-y-presente/
-│   ├── trayectoria/index.html
-│   └── referencias/index.html
-├── sitio/
-│   ├── contacto/index.html
-│   └── creditos/index.html
-├── css/
-│   └── estilos.css
-├── js/
-│   ├── contacto.js
-│   ├── linea-tiempo-arquitectura.js
-│   ├── linea-tiempo-esculturas.js
-│   ├── linea-tiempo-pinturas.js
-│   ├── mapa-lugares.js
-│   └── script.js
-└── img/
-    ├── arquitectura/
-    ├── esculturas/
-    ├── pinturas/
-    └── referencias/
-```
-
 Cada página HTML está en una carpeta temática y usa el nombre `index.html`. La página de inicio es la excepción y permanece en la raíz del repositorio. Los archivos de estilo y JavaScript se comparten desde sus carpetas; las imágenes se separan por temática.
 
 ## Cómo ver el sitio localmente
@@ -93,8 +63,6 @@ Abrir la carpeta del proyecto en Visual Studio Code y ejecutar `index.html` con 
 
 ## Uso de Inteligencia Artificial
 
-Durante la investigación, planificación, desarrollo y revisión se utilizó ChatGPT/Codex como herramienta de asistencia. Se consultó para ordenar información y fuentes, explorar formas de presentar los contenidos, proponer y explicar fragmentos de HTML, CSS y JavaScript, y detectar errores.
+Durante la investigación, planificación, desarrollo y revisión se utilizó ChatGPT Codex y Claude como herramienta de asistencia. Se consultó para ordenar información y fuentes, explorar formas de presentar los contenidos, proponer y explicar fragmentos de HTML, CSS y JavaScript, y detectar errores.
 
 Entre los aportes consultados estuvieron la integración de HistropediaJS y Fancybox, la interacción de las líneas del tiempo en celulares, la creación del mapa con Leaflet y la organización de la documentación. El grupo revisó las propuestas, las adaptó a la estructura y a los contenidos del proyecto, comprobó sus resultados y decidió qué incorporar. Las decisiones finales y el código utilizado son responsabilidad de los integrantes, que deben poder explicarlos y modificarlos.
-
-> Completar esta declaración si el grupo utilizó otras herramientas de IA en este trabajo, indicando cuáles y para qué etapas.
